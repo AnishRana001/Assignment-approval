@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create User</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Global Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Body - Gradient Background and Centering */
+    body {
+      /* Deep, attractive gradient background */
+      background: linear-gradient(135deg, #4d5bf9 0%, #3023ae 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    /* Heading Styling */
+    h2 {
+      color: #ffffff; /* White text for contrast */
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideInDown 0.6s ease-out;
+    }
+
+    /* Form Container Styling */
+    form {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 18px;
+      /* Elegant, lifting shadow effect */
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 420px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    /* Input & Select Styling */
+    input, select {
+      width: 100%;
+      padding: 14px 18px; /* More generous padding */
+      margin: 12px 0;
+      border-radius: 10px; /* Softer rounded corners */
+      border: 1px solid #e0e0e0;
+      font-size: 15px;
+      color: #333;
+      background: #f9f9f9;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #4d5bf9; /* Primary color border on focus */
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(77, 91, 249, 0.2); /* Focus ring */
+    }
+    
+    /* Placeholder Color Adjustment */
+    ::placeholder {
+      color: #aaa;
+    }
+
+    /* Button Styling */
+    button {
+      /* Gradient matching the background for brand consistency */
+      background: linear-gradient(90deg, #4d5bf9 0%, #68309a 100%);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px;
+      width: 100%;
+      cursor: pointer;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 15px rgba(77, 91, 249, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px rgba(77, 91, 249, 0.45);
+      filter: brightness(1.1);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 5px 10px rgba(77, 91, 249, 0.3);
+    }
+    
+    /* Message Box Styling */
+    .msg {
+      margin-top: 30px;
+      padding: 18px;
+      border-radius: 10px;
+      font-weight: 500;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .success { 
+      background: #e6ffed; 
+      color: #00803a; 
+      border: 1px solid #b3ffc7; 
+    }
+    .error { 
+      background: #fff0f3; 
+      color: #cc0033; 
+      border: 1px solid #ffb3c1; 
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>👤 Create New User</h2>
+
+  <form id="userForm">
+
+    <input type="text" name="name" placeholder="Full Name" required>
+
+    <input type="email" name="email" placeholder="Email Address" required>
+
+     
+        <input type="password" name="password" placeholder="Password">
+
+    <input type="text" name="phone" placeholder="Phone Number (e.g., +1 555-123-4567)" required>
+
+    <select name="role" required>
+      <option value="" disabled selected>Select User Role</option>
+      <option value="Student">Student</option>
+      <option value="Professor">Professor</option>
+      <option value="HOD">Head of Department (HOD)</option>
+    </select>
+
+    <select name="department" id="departmentDropdown" required>
+      <option value="">Loading departments...</option>
+    </select>
+
+    <button type="submit" id="submitBtn">Create User</button>
+  </form>
+
+  <div id="messageBox" class="msg"></div>
+
+<script>
+    const form = document.getElementById("userForm");
+    const messageBox = document.getElementById("messageBox");
+    const departmentDropdown = document.getElementById("departmentDropdown");
+    const submitBtn = document.getElementById("submitBtn");
+
+    // Load departments into dropdown
+    async function loadDepartments() {
+        try {
+            // NOTE: Using a placeholder URL for demonstration. Replace with your actual endpoint.
+            const res = await fetch("http://localhost:3000/departments/list"); 
+            
+            if (!res.ok) {
+                throw new Error(`HTTP error! status: ${res.status}`);
+            }
+            
+            // Assume the API returns an array of { _id: '...', name: '...' }
+            const data = await res.json(); 
+
+            departmentDropdown.innerHTML = `<option value="" disabled selected>Select Department</option>`;
+
+            data.forEach(dep => {
+                departmentDropdown.innerHTML += `<option value="${dep._id}">${dep.name}</option>`;
+            });
+
+        } catch (error) {
+            departmentDropdown.innerHTML = `<option value="">Failed to load departments</option>`;
+            console.error("Error loading departments:", error);
+        }
+    }
+
+    loadDepartments();
+
+    // Handle form submit
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // 1. Prepare data and UI for submission
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData);
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating User...";
+        messageBox.style.display = "none";
+
+        try {
+            // NOTE: Using a placeholder URL for demonstration. Replace with your actual endpoint.
+            const res = await fetch("http://localhost:3000/createuser", { 
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            // 2. Process response
+            const text = await res.text();
+
+            if (res.ok) {
+                messageBox.className = "msg success";
+                messageBox.innerHTML = `✅ **Success!** User ${data.name} created.`;
+                e.target.reset(); // Clear form on success
+                // Re-select the default option after reset
+                departmentDropdown.querySelector('option[disabled]').selected = true;
+            } else {
+                messageBox.className = "msg error";
+                messageBox.innerHTML = `❌ **Error!** ${text || 'An unknown error occurred.'}`;
+            }
+
+        } catch (error) {
+            // 3. Handle network/fetch error
+            console.error("Fetch error:", error);
+            messageBox.className = "msg error";
+            messageBox.innerHTML = `⚠️ **Network Error!** Cannot connect to server.`;
+        } finally {
+            // 4. Reset UI regardless of success or failure
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Create User";
+            messageBox.style.display = "block";
+        }
+    });
+</script>
+
+</body>
+</html>

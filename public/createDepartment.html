@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Department</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .form-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      padding: 40px 35px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      font-size: 26px;
+      margin-bottom: 25px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      margin: 10px auto 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 5px;
+    }
+
+    .input-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #f9f9f9;
+      transition: all 0.3s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3);
+      background: linear-gradient(135deg, #5a6fd6, #6a3f95);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .alert {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      text-align: center;
+      border-radius: 10px;
+      font-weight: 500;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .alert.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 30px 25px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2>🧾 Create Department</h2>
+    <form action="/department" id="departmentForm" method="post">
+      <div class="input-group">
+        <label for="name">Department Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter department name"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="type">Program Type</label>
+        <select id="type" name="type" required>
+          <option value="">-- Select Program Type --</option>
+          <option value="UG">Undergraduate (UG)</option>
+          <option value="PG">Postgraduate (PG)</option>
+          <option value="Research">Research</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="address">Department Address</label>
+        <textarea
+          id="address"
+          name="address"
+          rows="3"
+          placeholder="Enter department address"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Create Department</button>
+    </form>
+
+    <div id="message" class="alert success">✅ Department Created Successfully!</div>
+  </div>
+
+  <script>
+    // Simple form submission simulation
+    // const form = document.getElementById("departmentForm");
+    const message = document.getElementById("message");
+
+   
+  </script>
+</body>
+</html>
